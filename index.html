@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LiveDrop · Tải Live Photo từ TikTok</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./app.css">
+<script defer src="./browser.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" stroke-dasharray=".1 2.45" stroke-width="1.7"/><circle cx="12" cy="12" r="7.35"/><circle cx="12" cy="12" r="4.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="clipboard" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4.5" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="m10 6 2.3-2.3a5.65 5.65 0 1 1 8 8L18 14M6 10l-2.3 2.3a5.65 5.65 0 1 0 8 8L14 18M8.5 15.5l7-7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.75 2.43C12.3 12.33 12 12.7 12 14m0 3h.01"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5.4Q6 2.8 8.5 4.1l12.1 6.6q2.1 1.3 0 2.6L8.5 20Q6 21 6 18.6Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><path d="M21 7v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"/><path d="m10.5 9 4.5 3-4.5 3Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+</svg>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="./mark.svg" alt="">LiveDrop</a>
+  <nav>
+    <button class="guide"><svg aria-hidden="true"><use href="#help"/></svg>Hướng dẫn</button>
+    <button id="theme" aria-label="Chuyển sang giao diện tối" title="Đổi giao diện"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="copy">
+      <h1>Tải <span>Live Photo</span><br>từ TikTok<svg class="doodle" viewBox="0 0 60 60" aria-hidden="true"><path d="M6 28 15 6M19 37 43 17M28 48l25-3"/></svg></h1>
+      <p class="lead">Dán liên kết TikTok, chọn khoảnh khắc yêu thích<br class="wide"> và tải Live Photo về cho iPhone.</p>
+      <form id="form" novalidate>
+        <div class="url">
+          <svg aria-hidden="true"><use href="#chain"/></svg>
+          <input aria-label="Liên kết TikTok" id="url" autocomplete="off" placeholder="Dán liên kết TikTok tại đây" type="text" inputmode="url" spellcheck="false" maxlength="2500" aria-describedby="error">
+          <button type="button" id="paste"><svg aria-hidden="true"><use href="#clipboard"/></svg>Dán</button>
+          <button type="button" id="clear" hidden aria-label="Xóa liên kết"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <p role="alert" class="error" id="error"></p>
+        <div class="actions">
+          <button class="primary" id="go"><svg aria-hidden="true"><use href="#live"/></svg><span>Tạo Live Photo</span></button>
+          <button type="button" id="pick" class="secondary"><svg aria-hidden="true"><use href="#upload"/></svg>Chọn video</button>
+        </div>
+        <input type="file" id="file" hidden accept=".mp4,.mov,.m4v,video/mp4,video/quicktime">
+        <div id="status" class="note" role="status">Tệp ZIP gồm ảnh JPG và video MOV được ghép cặp.</div>
+      </form>
+    </div>
+    <div class="stage">
+      <div class="stack">
+        <img class="card back left" src="./mount.jpg" alt="">
+        <img class="card back right" src="./beach.jpg" alt="">
+        <button class="card front" id="demo" aria-label="Phát thử Live Photo bên bờ biển">
+          <video muted playsinline preload="metadata" poster="./sea.jpg" src="./sea.mp4" aria-hidden="true"></video>
+          <span class="badge"><svg aria-hidden="true"><use href="#live"/></svg>LIVE</span>
+          <span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          <span class="progress"></span>
+        </button>
+        <div class="sample">
+          <button type="button" id="useDemo">Dùng thử ảnh mẫu</button>
+          <svg viewBox="0 0 68 46" aria-hidden="true"><path d="M3 38Q48 45 56 5M44 13Q54 8 56 5Q57 11 63 20"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="steps" aria-label="Ba bước tải Live Photo">
+    <article><div class="tile"><svg aria-hidden="true"><use href="#chain"/></svg></div><div><h2>Dán liên kết</h2><p>Sao chép link từ TikTok.</p></div></article>
+    <svg class="next" aria-hidden="true"><use href="#arrow"/></svg>
+    <article><div class="tile"><svg aria-hidden="true"><use href="#film"/></svg></div><div><h2>Chọn khoảnh khắc</h2><p>Xem trước đoạn dài tối đa 3 giây.</p></div></article>
+    <svg class="next" aria-hidden="true"><use href="#arrow"/></svg>
+    <article><div class="tile"><svg aria-hidden="true"><use href="#down"/></svg></div><div><h2>Tải Live Photo</h2><p>Lưu cặp JPG + MOV cùng lúc.</p></div></article>
+  </section>
+</main>
+<footer class="wrap"><span><svg aria-hidden="true"><use href="#lock"/></svg>Xử lý trên máy của bạn</span><button class="guide"><svg aria-hidden="true"><use href="#phone"/></svg>Cách lưu vào iPhone</button></footer>
+<dialog id="how" aria-labelledby="helpTitle">
+  <div class="heading"><h2 id="helpTitle">Cách lưu Live Photo</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <ol>
+    <li><strong>Chọn nguồn.</strong> Trong TikTok, chọn Chia sẻ → Sao chép liên kết. Dán link công khai vào LiveDrop hoặc chọn video MOV, MP4 trên máy (tối đa 150 MB, 10 phút).</li>
+    <li><strong>Xem và tải.</strong> Chọn đoạn rồi tải ZIP. Giải nén và giữ nguyên tên của cả hai tệp JPG và MOV.</li>
+    <li><strong>Nhập vào ứng dụng Ảnh.</strong> Trên Mac, chọn Tệp → Nhập trong Ảnh, chọn cả hai tệp cùng lúc và bật Ảnh iCloud để đồng bộ với iPhone. Nếu chỉ có iPhone, bạn cần ứng dụng hỗ trợ nhập cặp Live Photo.</li>
+  </ol>
+  <p>Safari tải ZIP vào Tệp. Lưu riêng từng tệp vào Ảnh có thể làm mất liên kết. Hãy kiểm tra nhãn LIVE sau khi nhập.</p>
+  <details><summary>Vì sao bài ảnh không có chuyển động?</summary>TikWM có thể chỉ lấy được ảnh tĩnh của một số bài TikTok. LiveDrop cần phần chuyển động để tạo cặp tệp. Với video thường, bạn sẽ tạo một Live Photo mới từ đoạn đã chọn.</details>
+  <details><summary>Tệp được lưu ở đâu?</summary>Sau khi bạn đồng ý, LiveDrop dùng TikWM để tìm video qua liên kết công khai. Video từ máy và bước ghép cặp được xử lý ngay trong trình duyệt. Đóng thẻ để xóa bản xem trước. Chỉ tải nội dung bạn có quyền sử dụng.</details>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="heading"><h2 id="editTitle">Chọn khoảnh khắc</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="editorBody">
+    <div class="screen"><video id="preview" muted playsinline preload="auto"></video>
+      <button id="replay" aria-label="Xem thử đoạn đã chọn"><svg aria-hidden="true"><use href="#play"/></svg></button>
+    </div>
+    <div class="tools">
+      <label hidden id="slides">Ảnh động<select id="slide"></select></label>
+      <h3 id="source"></h3>
+      <p id="description"></p>
+      <div id="range">
+        <label for="start">Đoạn đã chọn <output id="times"></output></label>
+        <input id="start" type="range" step="0.01" min="0" value="0">
+      </div>
+      <label id="audio"><input type="checkbox" id="sound" checked>Giữ âm thanh</label>
+      <button id="save" class="primary"><svg aria-hidden="true"><use href="#down"/></svg><span>Tải Live Photo</span></button>
+      <div id="message" role="status"></div>
+      <button class="guide">Cách lưu vào iPhone <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="permission" aria-labelledby="permission-title"><form method="dialog"><h2 id="permission-title">Dùng TikWM để lấy video?</h2><p>LiveDrop cần gửi liên kết công khai dưới đây đến TikWM để tìm video. TikWM sẽ nhận địa chỉ IP của bạn. Video chọn từ máy luôn được xử lý trong trình duyệt.</p><output></output><div class="actions"><button class="secondary" value="cancel" autofocus>Hủy</button><button class="primary" value="ok">Gửi liên kết</button></div></form></dialog>
+</body>
+</html>
