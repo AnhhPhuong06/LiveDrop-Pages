@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LiveDrop · Tải Live Photo từ TikTok</title>
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./app.css?v=a63251c72eaa">
-<script defer src="./browser.js?v=812c602f8fa8"></script>
+<link rel="stylesheet" href="./app.css?v=10233954089d">
+<script defer src="./browser.js?v=7e99ef1c0386"></script>
 <script defer src="./app.js?v=8ad591f3eb7c"></script>
 </head>
 <body>
@@ -53,7 +53,7 @@
           <button type="button" id="pick" class="secondary"><svg aria-hidden="true"><use href="#upload"/></svg>Chọn video</button>
         </div>
         <input type="file" id="file" hidden accept=".mp4,.mov,.m4v,video/mp4,video/quicktime">
-        <div id="status" class="note" role="status">Tải một tệp HEIF hoặc lưu Live Photo qua Phím tắt trên iPhone.</div>
+        <div id="status" class="note" role="status">Tải một tệp HEIF hoặc lưu Live Photo vào Ảnh trên iPhone.</div>
       </form>
     </div>
     <div class="stage">
@@ -84,7 +84,7 @@
 <footer class="wrap"><span><svg aria-hidden="true"><use href="#lock"/></svg>Xử lý trên máy của bạn</span><button class="guide"><svg aria-hidden="true"><use href="#phone"/></svg>Cách lưu vào iPhone</button></footer>
 <dialog id="how" aria-labelledby="helpTitle">
   <div class="heading"><h2 id="helpTitle">Cách lưu Live Photo</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-  <button id="setupLink">Thiết lập lưu trực tiếp trên iPhone →</button><p>Chọn <b>Tải ảnh HEIF</b> để nhận một tệp duy nhất gồm ảnh HEVC và phần chuyển động nhúng. Để lưu thành Live Photo trong Ảnh của iPhone, dùng Phím tắt.</p><ol>
+  <button id="setupLink">Thiết lập lưu trực tiếp trên iPhone →</button><p>Chọn <b>Tải ảnh HEIF</b> để nhận một tệp gồm ảnh HEVC và phần chuyển động nhúng. Trên iPhone, chọn <b>Lưu vào Ảnh</b> để tạo Live Photo bằng ứng dụng LiveDrop hoặc Phím tắt.</p><ol>
     <li><strong>Chọn nguồn.</strong> Trong TikTok, chọn Chia sẻ → Sao chép liên kết. Dán link công khai vào LiveDrop hoặc chọn video MOV, MP4 trên máy (tối đa 150 MB, 10 phút).</li>
     <li><strong>Với ảnh động TikTok,</strong> chọn ảnh có nhãn LIVE trong thư viện, nhấn Lưu vào Ảnh trên iPhone hoặc quét mã QR từ máy tính. Nếu muốn tải ZIP, chọn Cắt đoạn hoặc tải ZIP. Giải nén và giữ nguyên tên của cả hai tệp JPG và MOV.</li>
     <li><strong>Nhập vào ứng dụng Ảnh.</strong> Trên Mac, chọn Tệp → Nhập trong Ảnh, chọn cả hai tệp cùng lúc và bật Ảnh iCloud để đồng bộ với iPhone. Nếu chỉ có iPhone, bạn cần ứng dụng hỗ trợ nhập cặp Live Photo.</li>
@@ -141,13 +141,18 @@
 </dialog>
 <dialog id="phoneSetup" aria-labelledby="phoneTitle">
   <div class="heading"><h2 id="phoneTitle">Lưu Live Photo vào Ảnh</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <section id="nativePanel" hidden>
+    <h3>Đã cài LiveDrop trên iPhone?</h3>
+    <p>Mở đúng ảnh đã chọn trong ứng dụng LiveDrop. Nhấn <b>Lưu Live Photo</b> và cho phép thêm vào Ảnh.</p>
+    <a id="openNative">Mở trong LiveDrop</a>
+  </section>
   <div id="qrBox" hidden>
     <div id="qrcode" aria-label="Mã QR mở ảnh TikTok đã chọn trên LiveDrop" role="img"></div>
     <a id="qrLink"></a>
     <p>Dùng camera iPhone quét mã. Mở bằng Safari, đồng ý lấy video qua TikWM rồi nhấn <b>Lưu vào Ảnh</b>.</p>
   </div>
   <section id="phoneInstructions">
-    <h3>Thiết lập một lần · iOS 26 trở lên</h3>
+    <h3>Hoặc dùng Phím tắt · iOS 26 trở lên</h3>
     <ol>
       <li>Cài <a href="https://apps.apple.com/vn/app/actions/id1586435171" target="_blank" rel="noopener noreferrer">Actions của Sindre Sorhus</a> và mở ứng dụng một lần.</li>
       <li>Mở <b>Phím tắt</b>, nhấn <b>+</b> rồi đặt tên chính xác là <b>LiveDrop</b>.</li>
