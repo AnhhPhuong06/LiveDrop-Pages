@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LiveDrop · Tải Live Photo từ TikTok</title>
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./app.css?v=31a979db6965">
-<script defer src="./browser.js?v=3de779a70bb9"></script>
-<script defer src="./app.js?v=0e6177ceea4f"></script>
+<link rel="stylesheet" href="./app.css?v=a63251c72eaa">
+<script defer src="./browser.js?v=812c602f8fa8"></script>
+<script defer src="./app.js?v=8ad591f3eb7c"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -49,7 +49,7 @@
         </div>
         <p role="alert" class="error" id="error"></p>
         <div class="actions">
-          <button class="primary" id="go"><svg aria-hidden="true"><use href="#live"/></svg><span>Tạo Live Photo</span></button>
+          <button class="primary" id="go"><svg aria-hidden="true"><use href="#live"/></svg><span>Xem trước</span></button>
           <button type="button" id="pick" class="secondary"><svg aria-hidden="true"><use href="#upload"/></svg>Chọn video</button>
         </div>
         <input type="file" id="file" hidden accept=".mp4,.mov,.m4v,video/mp4,video/quicktime">
@@ -86,7 +86,7 @@
   <div class="heading"><h2 id="helpTitle">Cách lưu Live Photo</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <button id="setupLink">Thiết lập lưu trực tiếp trên iPhone →</button><p>Chọn <b>Tải ảnh HEIF</b> để nhận một tệp duy nhất gồm ảnh HEVC và phần chuyển động nhúng. Để lưu thành Live Photo trong Ảnh của iPhone, dùng Phím tắt.</p><ol>
     <li><strong>Chọn nguồn.</strong> Trong TikTok, chọn Chia sẻ → Sao chép liên kết. Dán link công khai vào LiveDrop hoặc chọn video MOV, MP4 trên máy (tối đa 150 MB, 10 phút).</li>
-    <li><strong>Với ảnh động TikTok,</strong> chọn số ảnh, nhấn Lưu vào Ảnh trên iPhone hoặc quét mã QR từ máy tính. Nếu muốn tải ZIP, chọn Cắt đoạn hoặc tải ZIP. Giải nén và giữ nguyên tên của cả hai tệp JPG và MOV.</li>
+    <li><strong>Với ảnh động TikTok,</strong> chọn ảnh có nhãn LIVE trong thư viện, nhấn Lưu vào Ảnh trên iPhone hoặc quét mã QR từ máy tính. Nếu muốn tải ZIP, chọn Cắt đoạn hoặc tải ZIP. Giải nén và giữ nguyên tên của cả hai tệp JPG và MOV.</li>
     <li><strong>Nhập vào ứng dụng Ảnh.</strong> Trên Mac, chọn Tệp → Nhập trong Ảnh, chọn cả hai tệp cùng lúc và bật Ảnh iCloud để đồng bộ với iPhone. Nếu chỉ có iPhone, bạn cần ứng dụng hỗ trợ nhập cặp Live Photo.</li>
   </ol>
   <p>Safari tải ZIP vào Tệp. Lưu riêng từng tệp vào Ảnh có thể làm mất liên kết. Hãy kiểm tra nhãn LIVE sau khi nhập.</p>
@@ -94,7 +94,7 @@
   <details><summary>Tệp được lưu ở đâu?</summary>Sau khi bạn đồng ý, LiveDrop dùng TikWM để tìm video qua liên kết công khai. Video từ máy và bước ghép cặp được xử lý ngay trong trình duyệt. Đóng thẻ để xóa bản xem trước. Chỉ tải nội dung bạn có quyền sử dụng.</details>
 </dialog>
 <dialog id="editor" aria-labelledby="editTitle">
-  <div class="heading"><h2 id="editTitle">Chọn khoảnh khắc</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="heading"><button class="backGrid">← Tất cả ảnh</button><h2 id="editTitle">Chọn khoảnh khắc</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
   <div class="editorBody">
     <div class="screen"><video id="preview" muted playsinline preload="auto"></video>
       <button id="replay" aria-label="Xem thử đoạn đã chọn"><svg aria-hidden="true"><use href="#play"/></svg></button>
@@ -113,6 +113,31 @@
       <button class="guide">Cách lưu vào iPhone <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </div>
+</dialog>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+  <header>
+    <div class="heading">
+      <div><h2 id="galleryTitle">Ảnh trong bài</h2><p id="gallerySummary"></p></div>
+      <button class="close" aria-label="Đóng thư viện"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="filters" role="group" aria-label="Lọc ảnh">
+      <button data-filter="all">Tất cả <span></span></button>
+      <button data-filter="live"><svg aria-hidden="true"><use href="#live"/></svg>Live <span></span></button>
+      <button data-filter="still">Ảnh tĩnh <span></span></button>
+    </div>
+    <p id="galleryError" role="alert"></p>
+  </header>
+  <div class="grid" id="photoGrid" aria-label="Chọn ảnh để xem trước"></div>
+</dialog>
+<dialog id="stillView" aria-labelledby="stillTitle">
+  <div class="heading">
+    <h2 id="stillTitle">Ảnh tĩnh</h2>
+    <button class="close" aria-label="Quay lại thư viện"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <img id="stillPhoto" alt="">
+  <div id="stillMessage" role="status"></div>
+  <button id="saveStill" class="primary"><svg aria-hidden="true"><use href="#down"/></svg><span>Tải ảnh HEIF</span></button>
+  <button class="backGrid">← Tất cả ảnh</button>
 </dialog>
 <dialog id="phoneSetup" aria-labelledby="phoneTitle">
   <div class="heading"><h2 id="phoneTitle">Lưu Live Photo vào Ảnh</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
