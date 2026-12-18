@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LiveDrop · Tải Live Photo từ TikTok</title>
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./app.css?v=8b2dee93e36c">
-<script defer src="./browser.js?v=38eac348a562"></script>
-<script defer src="./app.js?v=50618a526b50"></script>
+<link rel="stylesheet" href="./app.css?v=31a979db6965">
+<script defer src="./browser.js?v=3de779a70bb9"></script>
+<script defer src="./app.js?v=0e6177ceea4f"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,7 @@
           <button type="button" id="pick" class="secondary"><svg aria-hidden="true"><use href="#upload"/></svg>Chọn video</button>
         </div>
         <input type="file" id="file" hidden accept=".mp4,.mov,.m4v,video/mp4,video/quicktime">
-        <div id="status" class="note" role="status">Lưu ảnh động qua Phím tắt trên iPhone hoặc tải ZIP.</div>
+        <div id="status" class="note" role="status">Tải một tệp HEIF hoặc lưu Live Photo qua Phím tắt trên iPhone.</div>
       </form>
     </div>
     <div class="stage">
@@ -78,13 +78,13 @@
     <svg class="next" aria-hidden="true"><use href="#arrow"/></svg>
     <article><div class="tile"><svg aria-hidden="true"><use href="#film"/></svg></div><div><h2>Chọn khoảnh khắc</h2><p>Xem trước đoạn dài tối đa 3 giây.</p></div></article>
     <svg class="next" aria-hidden="true"><use href="#arrow"/></svg>
-    <article><div class="tile"><svg aria-hidden="true"><use href="#down"/></svg></div><div><h2>Tải Live Photo</h2><p>Lưu vào Ảnh hoặc tải cặp tệp.</p></div></article>
+    <article><div class="tile"><svg aria-hidden="true"><use href="#down"/></svg></div><div><h2>Tải Live Photo</h2><p>Tải HEIF hoặc lưu vào Ảnh.</p></div></article>
   </section>
 </main>
 <footer class="wrap"><span><svg aria-hidden="true"><use href="#lock"/></svg>Xử lý trên máy của bạn</span><button class="guide"><svg aria-hidden="true"><use href="#phone"/></svg>Cách lưu vào iPhone</button></footer>
 <dialog id="how" aria-labelledby="helpTitle">
   <div class="heading"><h2 id="helpTitle">Cách lưu Live Photo</h2><button class="close" aria-label="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-  <button id="setupLink">Thiết lập lưu trực tiếp trên iPhone →</button><ol>
+  <button id="setupLink">Thiết lập lưu trực tiếp trên iPhone →</button><p>Chọn <b>Tải ảnh HEIF</b> để nhận một tệp duy nhất gồm ảnh HEVC và phần chuyển động nhúng. Để lưu thành Live Photo trong Ảnh của iPhone, dùng Phím tắt.</p><ol>
     <li><strong>Chọn nguồn.</strong> Trong TikTok, chọn Chia sẻ → Sao chép liên kết. Dán link công khai vào LiveDrop hoặc chọn video MOV, MP4 trên máy (tối đa 150 MB, 10 phút).</li>
     <li><strong>Với ảnh động TikTok,</strong> chọn số ảnh, nhấn Lưu vào Ảnh trên iPhone hoặc quét mã QR từ máy tính. Nếu muốn tải ZIP, chọn Cắt đoạn hoặc tải ZIP. Giải nén và giữ nguyên tên của cả hai tệp JPG và MOV.</li>
     <li><strong>Nhập vào ứng dụng Ảnh.</strong> Trên Mac, chọn Tệp → Nhập trong Ảnh, chọn cả hai tệp cùng lúc và bật Ảnh iCloud để đồng bộ với iPhone. Nếu chỉ có iPhone, bạn cần ứng dụng hỗ trợ nhập cặp Live Photo.</li>
@@ -108,7 +108,7 @@
         <input id="start" type="range" step="0.01" min="0" value="0">
       </div>
       <label id="audio"><input type="checkbox" id="sound" checked>Giữ âm thanh</label>
-      <button id="save" class="primary"><svg aria-hidden="true"><use href="#down"/></svg><span>Tải Live Photo</span></button>
+      <button class="primary" id="heif"><svg aria-hidden="true"><use href="#down"/></svg><span>Tải ảnh HEIF</span></button><p class="heifNote">Một tệp .heif có chuyển động. Ứng dụng không hỗ trợ Motion Photo có thể chỉ hiện ảnh tĩnh.</p><button id="save" class="secondary"><svg aria-hidden="true"><use href="#down"/></svg><span>Tải Live Photo</span></button>
       <div id="message" role="status"></div><button id="phoneHelp">Cách lưu trên iPhone</button>
       <button class="guide">Cách lưu vào iPhone <svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
